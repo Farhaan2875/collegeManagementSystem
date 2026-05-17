@@ -1,14 +1,14 @@
 package com.collegeManagementSystem.collegeManagementSystem.entities;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import javax.security.auth.Subject;
+import java.util.List;
 
 @Entity
 @Getter
@@ -21,5 +21,8 @@ public class ProfessorEntity {
     private Long Id;
 
     private String title;
+
+    @OneToMany
+    private List<SubjectEntity> subjectEntityList;
 
 }

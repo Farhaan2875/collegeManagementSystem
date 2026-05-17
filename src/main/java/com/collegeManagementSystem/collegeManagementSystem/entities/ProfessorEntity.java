@@ -7,14 +7,15 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import javax.security.auth.Subject;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(name = "professors")
 public class ProfessorEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,7 +23,10 @@ public class ProfessorEntity {
 
     private String title;
 
-    @OneToMany
-    private List<SubjectEntity> subjectEntityList;
+    @OneToMany(mappedBy = "professor")
+    private Set<SubjectEntity> subjectEntityList = new HashSet<>();
+
+    @ManyToMany(mappedBy = "professors")
+    private Set<StudentEntity> studentEntitySet = new HashSet<>();
 
 }

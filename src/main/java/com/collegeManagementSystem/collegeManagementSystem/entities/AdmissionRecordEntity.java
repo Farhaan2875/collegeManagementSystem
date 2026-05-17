@@ -14,6 +14,7 @@ import javax.annotation.processing.Generated;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(name = "admissions")
 public class AdmissionRecordEntity {
 
     @Id
@@ -24,7 +25,7 @@ public class AdmissionRecordEntity {
     private Integer fees;
 
     @OneToOne
-    @JoinColumn(name = "student_id", unique = true)
+    @JoinColumn(name = "student_id", unique = true) //appointment in the owning side
     private StudentEntity student;
 
 }
